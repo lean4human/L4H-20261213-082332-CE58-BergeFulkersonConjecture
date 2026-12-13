@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Lean target uses finite undirected simple graphs.",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "三正则指每个顶点的度均为 $3$。",
+      "id": "degree-three",
+      "lean_fragment": "(∀ v : V, G.degree v = 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is bridgeless if the endpoints of every edge remain connected by a path after that edge is deleted.",
+      "id": "bridgelessness",
+      "lean_fragment": "(∀ e ∈ G.edgeSet, ¬ G.IsBridge e) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否都有一族按序编号的完美匹配 $(M_1,\\ldots,M_6)$",
+      "id": "six-indexed-matchings",
+      "lean_fragment": "∃ M : Fin 6 → G.Subgraph,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A perfect matching is a set of edges in which every vertex is incident with exactly one edge.",
+      "id": "perfectness-at-each-index",
+      "lean_fragment": "(∀ i : Fin 6, (M i).IsPerfectMatching)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "不同编号可以对应同一个完美匹配，覆盖次数按编号计算。",
+      "id": "exact-double-coverage",
+      "lean_fragment": "(∀ e ∈ G.edgeSet, Set.ncard {i : Fin 6 | e ∈ (M i).edgeSet} = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl|\\{\\,i\\in\\{1,\\ldots,6\\}:e\\in M_i\\,\\}\\bigr|=2.",
+      "id": "coverage-formula",
+      "lean_fragment": "Set.ncard {i : Fin 6 | e ∈ (M i).edgeSet} = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-34cbd555bbdc81abdd25d68945926a04129e5350",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the finite conjecture using simple graphs. For each graph of degree three at every vertex and with no bridges, it asks for a single family with six indexed perfect matchings. Every edge must belong to exactly two positions in that family, and different positions may use the same matching.",
+      "credit": "Goedgebeur and coauthors credit Claude Berge with proposing the conjecture and D. R. Fulkerson with putting it into print. Fulkerson gave the Tait bicoloring question and a Petersen graph example in his November 1970 RAND report. The journal article appeared in 1971. Giuseppe Mazzuoccolo proved the equivalence with Berge’s five-matching cover conjecture, and Brinkmann and coauthors verified the conjecture for graphs with at most 36 vertices.",
+      "motivation": "Giving two colors to each edge of a cubic graph leaves six color positions at every vertex. The conjecture asks whether every finite bridgeless cubic graph admits a global assignment in which each vertex sees each of the six colors once.",
+      "statement": "Does every finite bridgeless cubic graph $G$ admit an indexed family $(M_1,\\ldots,M_6)$ of perfect matchings such that each edge belongs to exactly two members of the family? In symbols, for every $e\\in E(G)$,\n$$\n\\bigl|\\{\\,i\\in\\{1,\\ldots,6\\}:e\\in M_i\\,\\}\\bigr|=2.\n$$",
+      "title": "Berge–Fulkerson Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标采用有限简单图。它对每个各顶点度均为三且无桥的图，要求存在一族全图共用的六个编号完美匹配。每条边恰好属于其中两个编号，同一个匹配可以出现在不同编号。",
+      "credit": "Goedgebeur 等人将最初提议归于 Claude Berge，将付印归于 D. R. Fulkerson。Fulkerson 在 1970 年 11 月的 RAND 报告中写下 Tait 双着色问题，并给出 Petersen 图例。期刊论文于 1971 年出版。Giuseppe Mazzuoccolo 证明了与 Berge 的五完美匹配覆盖猜想的等价性。Brinkmann 等人验证了至多 36 个顶点的情形。",
+      "motivation": "三正则图的每个顶点有三条关联边。给每条边分配两种颜色后，每个顶点共有六个颜色位置。猜想问的是，每个有限无桥三正则图是否都能在全图一致分配，使六种颜色在每个顶点各出现一次。",
+      "statement": "每个有限无桥三正则图 $G$ 是否都有一族按序编号的完美匹配 $(M_1,\\ldots,M_6)$，使得每条边恰好属于其中两个匹配？也就是说，对每条边 $e\\in E(G)$，都有\n$$\n\\bigl|\\{\\,i\\in\\{1,\\ldots,6\\}:e\\in M_i\\,\\}\\bigr|=2.\n$$",
+      "title": "Berge–Fulkerson 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-082332-CE58-BergeFulkersonConjecture",
+  "review_scope": {
+    "boundary_cases": "空图可取六个空的完美匹配。非空简单三正则图至少四个顶点且顶点数为偶数。无桥条件允许多个连通分量，同编号匹配可以跨分量取并。两顶点有三条平行边的多重图可将每条单边匹配计两次。",
+    "correspondence": {
+      "conclusion": "对每个符合假设的图选择一个自六元素索引集到其子图的函数。六个位置各自给出一个完美匹配，同时对原图每条边，包含该边的匹配位置恰有两个。编号一至六与 Fin 6 的零至五之间由加一给出双射。",
+      "correspondence": "每个颜色的边构成一个完美匹配，因为三条入射边的六个色位在各顶点恰好容纳六种颜色。反向以包含边的两个匹配位置为其颜色。固定 Formal Conjectures 声明中 IsCubic 和 IsBridgeless 展开为本目标的两条假设。有限筛选的 card 与 Set.ncard 计算同一索引集。[固定上游](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/BergeFulkersonConjecture.lean)",
+      "definitions": "SimpleGraph 的邻接对称且无自邻接。简单图的度数是邻点数，也是关联边数。删除一条边后，两端仍有路径相连就是该边非桥。完美匹配在全体原图顶点上各选一条关联边。Fin 6 上集合的自然数基数按位置统计边的归属。",
+      "hypotheses": "先全称量化有限顶点类型及其无向简单图，再要求每顶点度三以及每条真实边都非桥。邻接与顶点相等的可判定性提供有限编码。连通分量可分别处理，因此全图不必连通。",
+      "reviewer": "site-review-vte28K9N-_pjp0NHCmdmfu5gGKOT-zxxMkHvx8UCvL8",
+      "scope": "目标覆盖全部阶数的有限无桥三正则图。三连通形式与无桥形式之间可按连通分量及二边割归约。五匹配覆盖只用于解释已发表的等价性。其他变体、无限图和一般正则度只用于核实引文的适用边界。",
+      "source_statement": "Fulkerson 的 RAND 报告第 9.2 节在印刷页 45–46 从三连通三正则图发问。每边分配六色中的一对，每个顶点见到全部六色。Máčajová、Mazzuoccolo、Tabarelli 的猜想 2.2 明写了有限图语境下的现代无桥三正则完美匹配版本。[RAND 报告](https://archive.org/download/DTIC_AD0721270/DTIC_AD0721270.pdf#page=49) [猜想 2.2](https://amc-journal.eu/index.php/amc/article/download/3409/2156#page=3)"
+    },
+    "dependencies": "核对冻结目标与固定 Formal Conjectures 输入，按其 Cycle.lean 和给定 Mathlib 源码确认桥、度数、完美匹配与有限基数的含义。用指定 KaTeX 0.19.1 对当前冻结稿的中英文题面各四处、假设各一处作严格 HTML 和 MathML 渲染，并与同版管理详情逐字比对。",
+    "domains": "有限无向简单图可在任意有限顶点类型上编码，也能通过重标号搬到 Fin n。文献允许无自环的多重图，平行边作为各自独立的边。无桥三正则情形可用二边割将全称命题归约到简单图。",
+    "nonvacuity": "完全图 K₄ 可用 12 与 34、13 与 24、14 与 23 这三组互补边对各取两次。K₄ 满足前提，匹配条件对每个顶点生效，覆盖计数对六条不同的边生效。",
+    "preparer": "site-publication-34cbd555bbdc81abdd25d68945926a04129e5350",
+    "reviewer": "site-review-vte28K9N-_pjp0NHCmdmfu5gGKOT-zxxMkHvx8UCvL8",
+    "source_sha256": "1cfdd5f76d2c8861b11592e0d4c5041087c421dbca961cdd6c8f48748215c9db",
+    "target_digest": "98adefc45054102af0f9b86c41419fe319ee6827e7d29cdf54ecc4095d492517"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claude Berge"
+    ],
+    "locator": "Fulkerson, the RAND report, Section 9.2, printed pages 45–46, PDF pages 48–49. The modern bridgeless formulation is Conjecture 2.2 in Máčajová, Mazzuoccolo and Tabarelli (2026).",
+    "path": "README.md",
+    "prior_credit": "Goedgebeur and coauthors attribute the original proposal to Claude Berge. D. R. Fulkerson wrote the Tait bicoloring question and illustrated it on the Petersen graph in his 1970 RAND report. His journal article appeared in 1971. Giuseppe Mazzuoccolo proved equivalence with Berge’s five-matching cover conjecture. Brinkmann and coauthors verified the conjecture through 36 vertices.",
+    "revision": "34cbd555bbdc81abdd25d68945926a04129e5350",
+    "sha256": "1cfdd5f76d2c8861b11592e0d4c5041087c421dbca961cdd6c8f48748215c9db"
+  },
+  "source_digest": "1cfdd5f76d2c8861b11592e0d4c5041087c421dbca961cdd6c8f48748215c9db",
+  "sources": {
+    "README.md": {
+      "sha256": "1cfdd5f76d2c8861b11592e0d4c5041087c421dbca961cdd6c8f48748215c9db"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n  (∀ v : V, G.degree v = 3) →\n  (∀ e ∈ G.edgeSet, ¬ G.IsBridge e) →\n  ∃ M : Fin 6 → G.Subgraph,\n    (∀ i : Fin 6, (M i).IsPerfectMatching) ∧\n    (∀ e ∈ G.edgeSet, Set.ncard {i : Fin 6 | e ∈ (M i).edgeSet} = 2)\n)\n",
+    "state": "preparing",
+    "target_digest": "98adefc45054102af0f9b86c41419fe319ee6827e7d29cdf54ecc4095d492517"
+  },
+  "target_id": "proposition"
+}
