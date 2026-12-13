@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-082332-CE58-BergeFulkersonConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "98adefc45054102af0f9b86c41419fe319ee6827e7d29cdf54ecc4095d492517",
+      "source": {
+        "revision": "7e9b5ba43d09883c0910aa6a4ba4855745292832",
+        "path": "README.md",
+        "sha256": "7188c4e95eef457929b7f489dbfd7f892c8d5623ea189d1cc1d8789deafbfc56",
+        "authors": [
+          "Claude Berge"
+        ],
+        "locator": "Fulkerson, the RAND report, Section 9.2, printed pages 45–46, PDF pages 48–49. The modern bridgeless formulation is Conjecture 2.2 in Máčajová, Mazzuoccolo and Tabarelli (2026).",
+        "prior_credit": "Goedgebeur and coauthors attribute the original proposal to Claude Berge. D. R. Fulkerson wrote the Tait bicoloring question and illustrated it on the Petersen graph in his 1970 RAND report. His journal article appeared in 1971. Giuseppe Mazzuoccolo proved equivalence with Berge’s five-matching cover conjecture. Brinkmann and coauthors verified the conjecture through 36 vertices."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every finite bridgeless cubic graph $G$ admit an indexed family $(M_1,\\ldots,M_6)$ of perfect matchings such that each edge belongs to exactly two members of the family? In symbols, for every $e\\in E(G)$,\n$$\n\\bigl|\\{\\,i\\in\\{1,\\ldots,6\\}:e\\in M_i\\,\\}\\bigr|=2.\n$$",
+          "title": "Berge–Fulkerson Conjecture",
+          "value": "The conjecture asks whether cubic degree and the absence of bridges always suffice for an exact double cover by perfect matchings. Such a cover would give two colors to every edge using a common palette of six, with every color appearing once at every vertex."
+        },
+        "zh": {
+          "statement": "每个有限无桥三正则图 $G$ 是否都有一族按序编号的完美匹配 $(M_1,\\ldots,M_6)$，使得每条边恰好属于其中两个匹配？也就是说，对每条边 $e\\in E(G)$，都有\n$$\n\\bigl|\\{\\,i\\in\\{1,\\ldots,6\\}:e\\in M_i\\,\\}\\bigr|=2.\n$$",
+          "title": "Berge–Fulkerson 猜想",
+          "value": "本题询问三正则与无桥是否足以保证完美匹配的精确二重覆盖。若成立，便可从同一组六种颜色中给每条边分配两种，使每个顶点恰好各见一次六种颜色。"
+        }
+      }
+    }
+  }
 }
