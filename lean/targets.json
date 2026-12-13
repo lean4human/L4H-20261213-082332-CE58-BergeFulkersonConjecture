@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "98adefc45054102af0f9b86c41419fe319ee6827e7d29cdf54ecc4095d492517",
       "source": {
-        "revision": "675d79854f3d436ad02021dbe3f467b11a646ec2",
+        "revision": "34cbd555bbdc81abdd25d68945926a04129e5350",
         "path": "README.md",
-        "sha256": "7384f7edc18a5db99f816204f2d800df9404b560d20c2fa816f29c011e456103",
+        "sha256": "1cfdd5f76d2c8861b11592e0d4c5041087c421dbca961cdd6c8f48748215c9db",
         "authors": [
           "Claude Berge"
         ],
