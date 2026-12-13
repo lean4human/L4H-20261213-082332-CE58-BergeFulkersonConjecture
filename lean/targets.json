@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "98adefc45054102af0f9b86c41419fe319ee6827e7d29cdf54ecc4095d492517",
-      "source": {
-        "revision": "34cbd555bbdc81abdd25d68945926a04129e5350",
-        "path": "README.md",
-        "sha256": "1cfdd5f76d2c8861b11592e0d4c5041087c421dbca961cdd6c8f48748215c9db",
-        "authors": [
-          "Claude Berge"
-        ],
-        "locator": "Fulkerson, the RAND report, Section 9.2, printed pages 45–46, PDF pages 48–49. The modern bridgeless formulation is Conjecture 2.2 in Máčajová, Mazzuoccolo and Tabarelli (2026).",
-        "prior_credit": "Goedgebeur and coauthors attribute the original proposal to Claude Berge. D. R. Fulkerson wrote the Tait bicoloring question and illustrated it on the Petersen graph in his 1970 RAND report. His journal article appeared in 1971. Giuseppe Mazzuoccolo proved equivalence with Berge’s five-matching cover conjecture. Brinkmann and coauthors verified the conjecture through 36 vertices."
-      },
       "reading": {
         "en": {
           "statement": "Does every finite bridgeless cubic graph $G$ admit an indexed family $(M_1,\\ldots,M_6)$ of perfect matchings such that each edge belongs to exactly two members of the family? In symbols, for every $e\\in E(G)$,\n$$\n\\bigl|\\{\\,i\\in\\{1,\\ldots,6\\}:e\\in M_i\\,\\}\\bigr|=2.\n$$",
@@ -35,7 +23,43 @@
           "title": "Berge–Fulkerson 猜想",
           "value": "本题询问三正则与无桥是否足以保证完美匹配的精确二重覆盖。若成立，便可从同一组六种颜色中给每条边分配两种，使每个顶点恰好各见一次六种颜色。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空图可取六个空的完美匹配。非空简单三正则图至少四个顶点且顶点数为偶数。无桥条件允许多个连通分量，同编号匹配可以跨分量取并。两顶点有三条平行边的多重图可将每条单边匹配计两次。",
+        "correspondence": {
+          "conclusion": "对每个符合假设的图选择一个自六元素索引集到其子图的函数。六个位置各自给出一个完美匹配，同时对原图每条边，包含该边的匹配位置恰有两个。编号一至六与 Fin 6 的零至五之间由加一给出双射。",
+          "correspondence": "每个颜色的边构成一个完美匹配，因为三条入射边的六个色位在各顶点恰好容纳六种颜色。反向以包含边的两个匹配位置为其颜色。固定 Formal Conjectures 声明中 IsCubic 和 IsBridgeless 展开为本目标的两条假设。有限筛选的 card 与 Set.ncard 计算同一索引集。[固定上游](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/BergeFulkersonConjecture.lean)",
+          "definitions": "SimpleGraph 的邻接对称且无自邻接。简单图的度数是邻点数，也是关联边数。删除一条边后，两端仍有路径相连就是该边非桥。完美匹配在全体原图顶点上各选一条关联边。Fin 6 上集合的自然数基数按位置统计边的归属。",
+          "hypotheses": "先全称量化有限顶点类型及其无向简单图，再要求每顶点度三以及每条真实边都非桥。邻接与顶点相等的可判定性提供有限编码。连通分量可分别处理，因此全图不必连通。",
+          "reviewer": "site-review-vte28K9N-_pjp0NHCmdmfu5gGKOT-zxxMkHvx8UCvL8",
+          "scope": "目标覆盖全部阶数的有限无桥三正则图。三连通形式与无桥形式之间可按连通分量及二边割归约。五匹配覆盖只用于解释已发表的等价性。其他变体、无限图和一般正则度只用于核实引文的适用边界。",
+          "source_statement": "Fulkerson 的 RAND 报告第 9.2 节在印刷页 45–46 从三连通三正则图发问。每边分配六色中的一对，每个顶点见到全部六色。Máčajová、Mazzuoccolo、Tabarelli 的猜想 2.2 明写了有限图语境下的现代无桥三正则完美匹配版本。[RAND 报告](https://archive.org/download/DTIC_AD0721270/DTIC_AD0721270.pdf#page=49) [猜想 2.2](https://amc-journal.eu/index.php/amc/article/download/3409/2156#page=3)"
+        },
+        "dependencies": "核对冻结目标与固定 Formal Conjectures 输入，按其 Cycle.lean 和给定 Mathlib 源码确认桥、度数、完美匹配与有限基数的含义。用指定 KaTeX 0.19.1 对当前冻结稿的中英文题面各四处、假设各一处作严格 HTML 和 MathML 渲染，并与同版管理详情逐字比对。",
+        "domains": "有限无向简单图可在任意有限顶点类型上编码，也能通过重标号搬到 Fin n。文献允许无自环的多重图，平行边作为各自独立的边。无桥三正则情形可用二边割将全称命题归约到简单图。",
+        "evidence": {
+          "audit_sha256": "aa1f1ae0a166e739f8a2144ae4330e8207788f04f04f57168383e7942bc39f0a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e205125fc638e3b3fb265dad2a1ba27b3967e90bb1ccc478a80650b5ecaf8ac"
+        },
+        "nonvacuity": "完全图 K₄ 可用 12 与 34、13 与 24、14 与 23 这三组互补边对各取两次。K₄ 满足前提，匹配条件对每个顶点生效，覆盖计数对六条不同的边生效。",
+        "preparer": "site-publication-34cbd555bbdc81abdd25d68945926a04129e5350",
+        "reviewer": "site-review-vte28K9N-_pjp0NHCmdmfu5gGKOT-zxxMkHvx8UCvL8",
+        "source_sha256": "1cfdd5f76d2c8861b11592e0d4c5041087c421dbca961cdd6c8f48748215c9db",
+        "target_digest": "98adefc45054102af0f9b86c41419fe319ee6827e7d29cdf54ecc4095d492517"
+      },
+      "source": {
+        "authors": [
+          "Claude Berge"
+        ],
+        "locator": "Fulkerson, the RAND report, Section 9.2, printed pages 45–46, PDF pages 48–49. The modern bridgeless formulation is Conjecture 2.2 in Máčajová, Mazzuoccolo and Tabarelli (2026).",
+        "path": "README.md",
+        "prior_credit": "Goedgebeur and coauthors attribute the original proposal to Claude Berge. D. R. Fulkerson wrote the Tait bicoloring question and illustrated it on the Petersen graph in his 1970 RAND report. His journal article appeared in 1971. Giuseppe Mazzuoccolo proved equivalence with Berge’s five-matching cover conjecture. Brinkmann and coauthors verified the conjecture through 36 vertices.",
+        "revision": "34cbd555bbdc81abdd25d68945926a04129e5350",
+        "sha256": "1cfdd5f76d2c8861b11592e0d4c5041087c421dbca961cdd6c8f48748215c9db"
+      },
+      "state": "ready",
+      "target_digest": "98adefc45054102af0f9b86c41419fe319ee6827e7d29cdf54ecc4095d492517"
     }
   }
 }
