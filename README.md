@@ -23,7 +23,7 @@ Location: Fulkerson, the RAND report, Section 9.2, printed pages 45–46, PDF pa
 
 Goedgebeur and coauthors attribute the original proposal to Claude Berge. D. R. Fulkerson wrote the Tait bicoloring question and illustrated it on the Petersen graph in his 1970 RAND report. His journal article appeared in 1971. Giuseppe Mazzuoccolo proved equivalence with Berge’s five-matching cover conjecture. Brinkmann and coauthors verified the conjecture through 36 vertices.
 
-Previous manuscript commit: `7e9b5ba43d09883c0910aa6a4ba4855745292832`
+Previous manuscript commit: `675d79854f3d436ad02021dbe3f467b11a646ec2`
 
 ## 中文题名
 
@@ -38,7 +38,7 @@ $$
 
 ## 中文假设
 
-Lean 目标采用有限无向简单图。三正则指每个顶点的度均为 $3$。无桥指删除任意一条边后，该边两端仍可由路径连通。完美匹配是一组边，使每个顶点恰好关联其中一条边。不同编号可以对应同一个完美匹配，覆盖次数按编号计算。简单图表述与允许平行边的无环多重图表述等价。
+Lean 目标采用有限无向简单图。三正则指每个顶点的度均为 $3$。无桥指删除任意一条边后，该边两端仍可由路径连通。完美匹配是一组边，使每个顶点恰好关联其中一条边。不同编号可以对应同一个完美匹配，覆盖次数按编号计算。简单图表述与不含自环、允许平行边的多重图表述等价。
 
 ## 中文来源说明
 
