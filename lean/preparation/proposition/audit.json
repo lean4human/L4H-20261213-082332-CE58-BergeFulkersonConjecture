@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空顶点类型可以直接实例化。不同连通分量上分别选出的六组匹配可借同一个索引集逐项合并。",
+      "clause": "finite-simple-graphs",
+      "conclusion": "结论的六个子图属于同一输入图。将图沿有限顶点的双射重标号时，匹配和覆盖次数一同保持。",
+      "definitions": "对称邻接以无序端点对刻画无向边。无自邻接且邻接为命题，所以每对不同顶点至多有一条边。",
+      "dependencies": "从普通有限图到 Lean 可给顶点选有限编号。每条平行边可在二边割归约中按边身份单独追踪。",
+      "hypotheses": "Fintype 限定图的顶点数有限。有限类型上的相等和邻接可取可判定实例，它们不构成额外的图论前提。",
+      "nonvacuity": "K₄ 提供一个非空、无桥的三正则简单图。顶点类型的限制仍包含所有可用有限标号表示的这类图。",
+      "quantifiers": "命题对每个有限顶点类型和该类型上的任意 SimpleGraph 全称量化。图在匹配族的存在量词之外固定。",
+      "scope_and_credit": "Goedgebeur 等人的引言明确采用有限、不含自环而可有平行边的图。当前中文假设用同一约定，Steffen 和 Wolf 推论 4 的二边割论证支持全称命题的简单图归约。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "存在顶点时，三正则简单图至少有四个顶点。握手等式 3|V|=2|E| 还推出顶点总数为偶数。",
+      "clause": "degree-three",
+      "conclusion": "每个顶点的三条边如果各占两个色位，会给出六个位置。这使得六个匹配颜色的 Tait 解释成立。",
+      "definitions": "Mathlib 以有限邻点集的基数定义 degree。简单图的入射边与邻点一一对应，因此该基数也是入射边数。",
+      "dependencies": "上游 IsCubic 定义直接展开为同一个逐顶点度数等式。给定 Mathlib Finite.lean 的 degree 解释其邻点含义。",
+      "hypotheses": "这里使用度数恰为三的正则性。只有最大度为三允许顶点度较小，不能保证该猜想的三处入射边条件。",
+      "nonvacuity": "K₄ 的每个顶点有三个不同邻点。单独加入一个孤立顶点会让新图在该顶点度数为零而失去该前提。",
+      "quantifiers": "任一顶点都必须满足相同的度数等式。若有一个顶点的度偏离三，该图就不满足这个全称前提。",
+      "scope_and_credit": "RAND 页 45 用 3-valent，现代猜想 2.2 用 cubic。两处针对度三，度数可变的 Seymour 推广属于背景。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "分量可以同时含有二边割。假设仅排除大小为一的割。空图没有实际边可检查，其桥条件自动成立。",
+      "clause": "bridgelessness",
+      "conclusion": "若真有一条桥，则它一侧的顶点数由三正则的度数求和可知为奇数。每个完美匹配都须选该桥，因而覆盖次数必为六。",
+      "definitions": "Mathlib 的 isBridge_iff 将桥表达为删去指定边后两端不可达。经典逻辑给出非桥等价于删边后仍有连接两端的路径。",
+      "dependencies": "固定上游 Cycle.lean 的 IsBridgeless 就是对 edgeSet 做同一全称非桥断言。Mathlib Connected.lean 提供逐边的端点可达解释。",
+      "hypotheses": "桥的缺席按边判断。彼此独立的两个无桥分量合并后仍满足前提，因为任何原图边的替代路径可留在本分量。",
+      "nonvacuity": "K₄ 任意边都在一个三角形上，删除这条边后沿三角形余下两边仍然可达。将两个 K₄ 各细分一条边再连接新顶点则产生一条桥。",
+      "quantifiers": "先固定输入图，再对它的每条实际边量化并断言该边非桥。无序端点对未必是边，因此 edgeSet 的限制有数学作用。",
+      "scope_and_credit": "无桥量词直接来自现代猜想 2.2。RAND 的三连通范围可经二边割归约恢复为等价的全称问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空图也保有六个位置，各自可指向空匹配。双重取用一个匹配时，该匹配里的边已经达到所要求的两次。",
+      "clause": "six-indexed-matchings",
+      "conclusion": "六个位置可分别选择同一个子图。重复的两个位置在每条入选边的覆盖集合中贡献两个不同元素。",
+      "definitions": "Fin 6 的元素是零到五。将每个标签加一就对应题面的一到六。函数值是依赖输入图的子图。",
+      "dependencies": "上游 IsPerfectMatchingCover 也接受 Fin k 到子图的函数，代入 k=6 给出相同的见证类型。",
+      "hypotheses": "存在量词位于三正则与无桥两个条件之后。子图类型保证每个位置只能选用原图中的边。",
+      "nonvacuity": "K₄ 的三个一因子各放在两个位置，可显式生成六位置见证。该实现同时说明编号和匹配实例的区分。",
+      "quantifiers": "对每个符合条件的 G，存在一个统一的函数 M 供随后所有顶点和所有边共用。函数的定义域恰有六个位置。",
+      "scope_and_credit": "Fulkerson 的六种颜色提供六个可分别追踪的标签。1970 年第 9.2 节的半整数权重允许同一匹配支持两个半单位色位。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 G 含多个分量时，同一编号应在全部分量完美匹配。若 G 无顶点，匹配与生成性条件都在空集上成立。",
+      "clause": "perfectness-at-each-index",
+      "conclusion": "对固定颜色 i，原图中每个顶点都见到一次该颜色。和逐边两次的条件合用，就得到 RAND 所问的顶点局部双着色。",
+      "definitions": "IsPerfectMatching 是 IsMatching 与 IsSpanning 的合取。唯一邻点刻画在简单图里等价于恰好一条匹配边与该顶点关联。",
+      "dependencies": "固定 Mathlib Matching.lean 的 isPerfectMatching_iff 把结构展开为每个顶点存在唯一相邻点。SimpleGraph 的邻接排除自环。",
+      "hypotheses": "子图可有任何合法的底层顶点集，但 IsSpanning 要求其顶点集覆盖 G。不能把一个只完美匹配了自身少数顶点的子图当成见证。",
+      "nonvacuity": "K₄ 上边对 {12,34} 关联每个顶点恰一次。只取边 {12} 则漏掉顶点 3 和 4，不能取得 IsPerfectMatching。",
+      "quantifiers": "每个 i 都要求 (M i) 覆盖 G 的全部顶点。写成顶点与编号的两个全称量词时，每对编号与顶点都要求一条唯一入射边。",
+      "scope_and_credit": "现代猜想 2.2 要求六个完美匹配。Petersen 的单完美匹配结论仅供应一个位置，无法决定本题的联合覆盖条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对于不存在的原图边，命题没有计数要求。在空图上外层逐边断言为空，六个位置仍需给出完美匹配。",
+      "clause": "exact-double-coverage",
+      "conclusion": "恰好二次同时排除覆盖零次、一次或三次以上。仅要求六个匹配的边集并集等于原图边集会丢掉这一约束。",
+      "definitions": "集合的元素是 Fin 6 的标签。集合的外延性去掉重复出现的同一标签，保留指向相同匹配的不同标签。",
+      "dependencies": "索引集合有限，Set.ncard 的无限集合缺省值在这里不会发生。上游 Finset.univ.filter 取得的就是这个集合的有限表示。",
+      "hypotheses": "计数使用输入图的 edgeSet。M i 是 G 的子图，保证计数谓词涉及的每条匹配边来自 G。",
+      "nonvacuity": "在 K₄ 的三一因子各取两次的见证中，每条边的索引集合恰含所属一因子的两个拷贝，因此基数为二。",
+      "quantifiers": "最后对所有原图边 e 量化。固定 e 后，将所有满足 e 属于 M i 的位置收成一个集合，再要求其基数等于二。",
+      "scope_and_credit": "RAND 的每边一对颜色及猜想 2.2 的 exactly two 都支持等式。Mazzuoccolo 的五匹配至少一次版本通过全称猜想之间的定理关联。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从一到六的闭区间包括两端。即使两个编号指向相同完美匹配，集合中仍记录两个不同编号。",
+      "clause": "coverage-formula",
+      "conclusion": "由两元素集合可恢复每条边的颜色对。由颜色对反取各颜色的边集，就得到相同的覆盖等式。",
+      "definitions": "绝对值式的竖线在集合外表示有限集合基数。e∈M_i 表示边属于该编号完美匹配的边集。",
+      "dependencies": "指定 KaTeX 在修订 6 的中英文冻结题面渲染出内层编号范围、边归属谓词和外层基数等式。Lean 的 Set.ncard 提供对应的有限索引计数。",
+      "hypotheses": "编号范围精确为六个元素。正好两个的基数判据与编号从 0 开始或从 1 开始无关。",
+      "nonvacuity": "例如若一条边恰在编号 1 和 6 的匹配中，集合就是 {1,6}。以 Fin 6 编码则为 {0,5}，两个集合都有两个元素。",
+      "quantifiers": "公式中先给定任意 e∈E(G)，再从全图共用的编号族中筛出合格的 i。每条边各自决定其两个编号。",
+      "scope_and_credit": "集合计数式是对 Fulkerson 颜色对与现代猜想 2.2 的直接转写。它表达本条数学目标的结论及其量词，不赋予证明归功。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e205125fc638e3b3fb265dad2a1ba27b3967e90bb1ccc478a80650b5ecaf8ac",
+  "repository": "lean4human/L4H-20261213-082332-CE58-BergeFulkersonConjecture",
+  "reviewer_operation": "site-review-vte28K9N-_pjp0NHCmdmfu5gGKOT-zxxMkHvx8UCvL8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第一次审核指出的中文图类已修正。补正请求以修订 4 及旧冻结坐标指定中文假设，修订 6 的管理详情 /content/translations/zh/assumptions 与冻结 README「中文假设」均写作「简单图表述与不含自环、允许平行边的多重图表述等价。」它与英文 loopless multigraph 一致，排除的是单条边的两个端点为同一顶点，因此两条平行边仍可形成二圈。Goedgebeur 等引言及 Steffen、Wolf 第 1 节都明确采用这个约定。[Goedgebeur 等](https://arxiv.org/pdf/2411.09806v3#page=2) [Steffen、Wolf](https://arxiv.org/pdf/2304.12710v1#page=1)\n\n第一次审核指出的归属年份已补齐。修订 3 的元数据补正和修订 6 的管理详情中，/content/references/2/origin/sourceYear 的值均为 2026，对应 arXiv:2411.09806v3 首页标出的 2026 年 2 月 21 日。该版引言在猜想 1.1 后将首倡归于 Claude Berge、付印归于 D. R. Fulkerson，并指向 Seymour。origin.year 仍留空，因为该引文未给出 Berge 第一次提出的年份。1970 年 11 月是 RAND 报告的时间，1971 年是期刊卷年，两版各有引文。英文与中文来源均保留了作者分工与两版的时间。[署名与版本](https://arxiv.org/abs/2411.09806v3) [归功原文](https://arxiv.org/pdf/2411.09806v3#page=2) [RAND 报告](https://archive.org/download/DTIC_AD0721270/DTIC_AD0721270.pdf#page=49) [同名期刊论文](https://doi.org/10.1007/BF01584085)\n\n原文完整性。RAND 第 9.2 节页 45 开始指定三连通三正则图，页 46 明问是否能从六色取颜色对分给每条边，使各顶点都见六色，并以图 12 给出 Petersen 正例。三条入射边刚好提供六个色位，故每色在每点恰现一次，颜色类就是完美匹配。反向按一个边的两个匹配编号给它着色即可。现代参考猜想 2.2 在印刷及 PDF 第 3 页逐字提出每个无桥三正则图有六个完美匹配、每条边恰在两个之内。该强度包含重复标签、逐边等式和全局共同见证。[RAND 原件](https://archive.org/download/DTIC_AD0721270/DTIC_AD0721270.pdf#page=49) [猜想 2.2](https://amc-journal.eu/index.php/amc/article/download/3409/2156#page=3)\n\n范围归约。按连通分量分治并同编号取并。遇二边割时两个岸各有偶数个顶点，由 3|S|=2|E(S)|+2 得出。割边在各岸的端点互异，否则共同端点的第三条边将是桥。把两岸分开，各用一条补边接起该岸的两个割端点，得到更小的无桥三正则无自环多重图。任一内部边的替代路径可把出岸再入岸的一段改经补边，因此封口后仍无桥。两岸的补边都恰在两个匹配索引上出现，先重排六个索引使这两个位置对齐，再在这两个位置移去补边、添回两条割边，其余位置取两岸的并。这样每条割边被覆盖两次，岸内边的次数也保持。无二边割的连通分量若含平行边，只可能是由三条平行边连接的二顶点图，可将三个单边匹配各取两次。剩下的三边连通三正则简单图也是三点连通。若一个顶点分离图，三条入射边中有一条独连一个分量，形成桥。若删除两个顶点后断开，则分量或有至多两条外连边，或恰有两个分量且各有三条外连边。后者两个删点互不相邻，且分别向两分量给出二加一的相反分配，把删点分别归入其两边所连的分量即可得到二边割。这给出从 RAND 历史范围到现代范围及从简单图到无自环多重图的归约。反向为取子类。[二边割归约旁证](https://arxiv.org/pdf/2304.12710v1#page=3)\n\n同一永久题号 L4H-20261213-082332-CE58-BergeFulkersonConjecture 的修订 6 将 README 和 Target.lean 固定在同一个新来源提交。实测 Target.lean 与旧版逐字节相同，SHA-256 与两版审核坐标一致，命题主体与修订 6 管理详情 leanStatement 相同。固定 Formal Conjectures 文件的 Git blob 与原题登记一致。其 IsBridgeless 在同提交 Cycle.lean 展开为本案的逐边断言，有限筛选与 Set.ncard 同数。当前两种语言的冻结标题、题面、假设和来源说明与修订 6 管理详情逐字相符。指定 KaTeX 0.19.1 严格渲染当前冻结稿中的 10 处公式，包括每种语言题面三处行内公式、一处行间公式和假设中的一处行内公式。Lean 对照依据为冻结源码和固定定义。[固定上游定义](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Cycle.lean#L42)\n\n书目角色。RAND 第 9.2 节支持 original-conjecture，1971 年期刊记录及 Máčajová 等现代猜想重述提供背景。Magalhães Júnior、Silva v1 的摘要明确记载仍开放且日期为 2026-07-31，支持该日期的 open-as-of。其定理 3.2 给出有限版与无限版等价。Mazzuoccolo 的 2011 年卷期论文证明与五完美匹配覆盖的等价性。Brinkmann 等推论 8.5 的计算覆盖至多 36 个顶点。Steffen、Wolf 推论 4 给出归约。2020 年归约把潜在最小反例限制为循环五边连通 snark，2026 年的 §4 再限制潜在最小反例的五边割。符合这些范围的资料是归约、等价性或部分验证。现有引文不提供本题全称命题的完整解答，因此不设 written-proof 或 prior-solution。保留 open-question、conjecture、research-paper 与 graph-theory 的登记语义。[开放日期](https://arxiv.org/abs/2607.29511v1) [五匹配等价](https://doi.org/10.1002/jgt.20545) [计算验证](https://arxiv.org/pdf/1206.6690v3#page=26) [潜在最小反例](https://doi.org/10.1090/proc/15057)\n\n近期核对。Luo 等 2026 年的论文摘要把肯定结果限定在含长度至多 16 的指定交错圈的置换图。Lai、Li、Yan 2026-11-18 的 v1 将三正则六匹配命题列作猜想 1.2，定理 1.8 和 1.10 有额外的密度条件。Chen、Folz、Shan 2026-12-08 的 v3 定理 12.3 对最大重数 r、充分大偶数阶 n、无过满奇集的正则图给出精确二重覆盖，还要求最大度 Δ≥rn/(6−c) 且 0<c<1。固定 Δ=3 与 r≥1，该不等式只容许有界阶数。把每条边平行复制 t 次使 Δ 与实际最大重数同时乘 t，无法放宽这个度数与阶数的比值条件。给定配套 Lean 的 matching_scaling 也保留阶数与 ScalingRange 前提。所核学术证据仍把本题的无界有限三正则全称命题作为开放猜想。[置换图结果](https://doi.org/10.1002/jgt.70097) [稠密 r 图](https://arxiv.org/abs/2611.24019v1) [定理 12.3](https://arxiv.org/pdf/2611.32763v3#page=83)",
+  "source_digest": "1cfdd5f76d2c8861b11592e0d4c5041087c421dbca961cdd6c8f48748215c9db",
+  "target_id": "proposition"
+}
